@@ -1,0 +1,7 @@
+datastore:
+  engine: postgres
+  existingSecret: openfga-database
+  secretKeys:
+    uriKey: uri
+    usernameKey: username
+    passwordKey: password

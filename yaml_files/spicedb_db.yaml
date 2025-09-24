@@ -1,0 +1,40 @@
+apiVersion: authzed.com/v1alpha1
+kind: SpiceDBCluster
+metadata:
+  name: spicedb-db
+  namespace: spicedb-ns-db
+spec:
+  # lock behavior; you can also use: version: v1.40.1
+  channel: stable
+  secretName: spicedb-db          # <-- top-level under spec (not inside config)
+  config:
+    datastoreEngine: postgres
+    replicas: 1
+    logLevel: info
+
+  # Add CPU/memory to the generated Deployment via patches
+  patches:
+    - kind: Deployment
+      patch:
+        spec:
+          template:
+            spec:
+              containers:
+                - name: spicedb        # <-- container name is 'spicedb'
+                  resources:
+                    requests:
+                      cpu: "500m"
+                      memory: "1Gi"
+                    limits:
+                      cpu: "2"
+                      memory: "2Gi"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: spicedb-db
+  namespace: spicedb-ns-db
+type: Opaque
+stringData:
+  datastore_uri: "postgresql://spicedb:spicedb-pass@pg-postgresql.authz-db.svc.cluster.local:5432/spicedb_db?sslmode=disable"
+  preshared_key: "averysecretpresharedkey"

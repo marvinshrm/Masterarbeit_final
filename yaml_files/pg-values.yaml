@@ -1,0 +1,14 @@
+# pg-values.yaml
+auth:
+  postgresPassword: "supersecret-postgres"   # change me
+
+primary:
+  initdb:
+    scripts:
+      00_init.sql: |
+        CREATE USER openfga  WITH PASSWORD 'openfga-pass';
+        CREATE DATABASE openfga_db  OWNER openfga;
+        CREATE USER permify  WITH PASSWORD 'permify-pass';
+        CREATE DATABASE permify_db  OWNER permify;
+        CREATE USER spicedb  WITH PASSWORD 'spicedb-pass';
+        CREATE DATABASE spicedb_db  OWNER spicedb;

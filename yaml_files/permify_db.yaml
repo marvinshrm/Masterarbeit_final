@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: permify
+  namespace: permify-ns-db
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: permify } }
+  template:
+    metadata: { labels: { app: permify } }
+    spec:
+      containers:
+        - name: permify
+          image: ghcr.io/permify/permify:v1.1.0
+          ports:
+            - containerPort: 3476 # http
+            - containerPort: 3478 # grpc
+          env:
+            - name: PERMIFY_DATABASE_ENGINE
+              value: "postgres"
+            - name: PERMIFY_DATABASE_URI
+              valueFrom:
+                secretKeyRef:
+                  name: permify-db
+                  key: DSN
+            - name: PERMIFY_DATABASE_AUTO_MIGRATE
+              value: "false"
+          resources:
+            requests: { cpu: "500m", memory: "1Gi" }
+            limits:   { cpu: "2",    memory: "2Gi" }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: permify
+  namespace: permify-ns-db
+spec:
+  selector: { app: permify }
+  ports:
+    - name: http
+      port: 3476
+      targetPort: 3476
+    - name: grpc
+      port: 3478
+      targetPort: 3478

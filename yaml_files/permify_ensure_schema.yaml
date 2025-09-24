@@ -1,0 +1,33 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: permify-schema-bootstrap
+  namespace: permify-ns-db
+spec:
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: bootstrap
+          image: ghcr.io/permify/permify:v1.1.0
+          command: ["permify"]
+          args:
+            - "schema"
+            - "write"
+            - "--tenant-id=$(TENANT_ID)"
+            - "--schema=$(SCHEMA)"
+          env:
+            - name: TENANT_ID
+              value: "test_tenant"              # <- keep stable
+            - name: SCHEMA
+              valueFrom:
+                secretKeyRef:                   # put your DSL in a Secret key
+                  name: permify-schema
+                  key: dsl
+            - name: PERMIFY_DATABASE_ENGINE     # keep same DB vars as deployment
+              value: "postgres"
+            - name: PERMIFY_DATABASE_URI
+              valueFrom:
+                secretKeyRef:
+                  name: permify-db
+                  key: DSN
