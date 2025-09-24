@@ -1,0 +1,261 @@
+{
+  "schema_version": "1.1",
+  "type_definitions": [
+    {
+      "type": "user",
+      "relations": {},
+      "metadata": null
+    },
+    {
+      "type": "full_admin",
+      "relations": {},
+      "metadata": null
+    },
+    {
+      "type": "kunde",
+      "relations": {
+        "kunden_auditor": {
+          "this": {}
+        },
+        "kunden_admin": {
+          "this": {}
+        },
+        "can_read": {
+          "computedUserset": {
+            "relation": "kunden_admin"
+          }
+        }
+      },
+      "metadata": {
+        "relations": {
+          "kunden_auditor": {
+            "directly_related_user_types": [
+              {
+                "type": "user"
+              }
+            ]
+          },
+          "kunden_admin": {
+            "directly_related_user_types": [
+              {
+                "type": "user"
+              }
+            ]
+          },
+          "can_read": {
+            "directly_related_user_types": []
+          }
+        }
+      }
+    },
+    {
+      "type": "system",
+      "relations": {
+        "eigentuemerorganisation_fuer_system": {
+          "this": {}
+        },
+        "system_tSys": {
+          "this": {}
+        },
+        "system_fSys": {
+          "this": {}
+        },
+        "system_kunde": {
+          "this": {}
+        },
+        "reader": {
+          "this": {}
+        },
+        "writer": {
+          "this": {}
+        },
+        "can_read": {
+          "union": {
+            "child": [
+              {
+                "computedUserset": {
+                  "relation": "writer"
+                }
+              },
+              {
+                "computedUserset": {
+                  "relation": "reader"
+                }
+              },
+              {
+                "computedUserset": {
+                  "relation": "system_fSys"
+                }
+              },
+              {
+                "tupleToUserset": {
+                  "computedUserset": {
+                    "relation": "kunden_auditor"
+                  },
+                  "tupleset": {
+                    "relation": "system_kunde"
+                  }
+                }
+              },
+              {
+                "computedUserset": {
+                  "relation": "can_write"
+                }
+              }
+            ]
+          }
+        },
+        "can_write": {
+          "union": {
+            "child": [
+              {
+                "computedUserset": {
+                  "relation": "system_tSys"
+                }
+              },
+              {
+                "computedUserset": {
+                  "relation": "writer"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "metadata": {
+        "relations": {
+          "eigentuemerorganisation_fuer_system": {
+            "directly_related_user_types": [
+              {
+                "type": "eigentuemerorganisation",
+                "relation": "member"
+              }
+            ]
+          },
+          "system_tSys": {
+            "directly_related_user_types": [
+              {
+                "type": "user"
+              }
+            ]
+          },
+          "system_fSys": {
+            "directly_related_user_types": [
+              {
+                "type": "user"
+              }
+            ]
+          },
+          "system_kunde": {
+            "directly_related_user_types": [
+              {
+                "type": "kunde"
+              }
+            ]
+          },
+          "reader": {
+            "directly_related_user_types": [
+              {
+                "type": "user"
+              }
+            ]
+          },
+          "writer": {
+            "directly_related_user_types": [
+              {
+                "type": "user"
+              }
+            ]
+          },
+          "can_read": {
+            "directly_related_user_types": []
+          },
+          "can_write": {
+            "directly_related_user_types": []
+          }
+        }
+      }
+    },
+    {
+      "type": "eigentuemerorganisation",
+      "relations": {
+        "kunde": {
+          "this": {}
+        },
+        "system": {
+          "this": {}
+        },
+        "member": {
+          "this": {}
+        },
+        "can_read": {
+          "tupleToUserset": {
+            "computedUserset": {
+              "relation": "kunden_auditor"
+            },
+            "tupleset": {
+              "relation": "kunde"
+            }
+          }
+        }
+      },
+      "metadata": {
+        "relations": {
+          "kunde": {
+            "directly_related_user_types": [
+              {
+                "type": "kunde"
+              }
+            ]
+          },
+          "system": {
+            "directly_related_user_types": [
+              {
+                "type": "system"
+              }
+            ]
+          },
+          "member": {
+            "directly_related_user_types": [
+              {
+                "type": "user"
+              }
+            ]
+          },
+          "can_read": {
+            "directly_related_user_types": []
+          }
+        }
+      }
+    },
+    {
+      "type": "eigentuemerorganisation2",
+      "relations": {
+        "customers": {
+          "this": {}
+        },
+        "systems": {
+          "this": {}
+        }
+      },
+      "metadata": {
+        "relations": {
+          "customers": {
+            "directly_related_user_types": [
+              {
+                "type": "kunde"
+              }
+            ]
+          },
+          "systems": {
+            "directly_related_user_types": [
+              {
+                "type": "system"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

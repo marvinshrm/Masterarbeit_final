@@ -1,0 +1,184 @@
+{
+  "target": "all",
+  "verify": true,
+  "resourceType": "system",
+  "permissions": [
+    "can_write",
+    "can_read"
+  ],
+  "load": {
+    "warmupSec": 0,
+    "concurrency": 6,
+    "durationSec": 20,
+    "ramp": []
+  },
+  "setup": {
+    "deleteBefore": true,
+    "relationships": [
+      {
+        "resource": "system:sys-001",
+        "relation": "writer",
+        "subject": "user:multi_user"
+      },
+      {
+        "resource": "system:sys-002",
+        "relation": "reader",
+        "subject": "user:multi_user"
+      },
+      {
+        "resource": "system:sys-003",
+        "relation": "writer",
+        "subject": "user:multi_user"
+      },
+      {
+        "resource": "system:sys-001",
+        "relation": "reader",
+        "subject": "user:readonly_user_1"
+      },
+      {
+        "resource": "system:sys-002",
+        "relation": "writer",
+        "subject": "user:writer_user_1"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "permission": "can_write",
+      "resource": "system:sys-001",
+      "subject": "user:multi_user",
+      "expected": true
+    },
+    {
+      "permission": "can_read",
+      "resource": "system:sys-001",
+      "subject": "user:multi_user",
+      "expected": true
+    },
+    {
+      "permission": "can_write",
+      "resource": "system:sys-002",
+      "subject": "user:multi_user",
+      "expected": false
+    },
+    {
+      "permission": "can_read",
+      "resource": "system:sys-002",
+      "subject": "user:multi_user",
+      "expected": true
+    },
+    {
+      "permission": "can_write",
+      "resource": "system:sys-003",
+      "subject": "user:multi_user",
+      "expected": true
+    },
+    {
+      "permission": "can_read",
+      "resource": "system:sys-003",
+      "subject": "user:multi_user",
+      "expected": true
+    },
+    {
+      "permission": "can_read",
+      "resource": "system:sys-001",
+      "subject": "user:readonly_user_1",
+      "expected": true
+    },
+    {
+      "permission": "can_write",
+      "resource": "system:sys-001",
+      "subject": "user:readonly_user_1",
+      "expected": false
+    },
+    {
+      "permission": "can_write",
+      "resource": "system:sys-002",
+      "subject": "user:writer_user_1",
+      "expected": true
+    },
+    {
+      "permission": "can_read",
+      "resource": "system:sys-002",
+      "subject": "user:writer_user_1",
+      "expected": true
+    },
+    {
+      "permission": "can_read",
+      "resource": "system:sys-001",
+      "subject": "user:zero_user",
+      "expected": false
+    },
+    {
+      "permission": "can_write",
+      "resource": "system:sys-001",
+      "subject": "user:zero_user",
+      "expected": false
+    },
+    {
+      "permission": "can_read",
+      "resource": "system:sys-002",
+      "subject": "user:zero_user",
+      "expected": false
+    },
+    {
+      "permission": "can_write",
+      "resource": "system:sys-002",
+      "subject": "user:zero_user",
+      "expected": false
+    },
+    {
+      "permission": "can_read",
+      "resource": "system:sys-003",
+      "subject": "user:zero_user",
+      "expected": false
+    },
+    {
+      "permission": "can_write",
+      "resource": "system:sys-003",
+      "subject": "user:zero_user",
+      "expected": false
+    }
+  ],
+  "listcases": [
+    {
+      "subject": "user:multi_user",
+      "expected": [
+        {
+          "object": "system:sys-001",
+          "permission": "can_write"
+        },
+        {
+          "object": "system:sys-002",
+          "permission": "can_read"
+        },
+        {
+          "object": "system:sys-003",
+          "permission": "can_write"
+        }
+      ]
+    },
+    {
+      "subject": "user:readonly_user_1",
+      "expected": [
+        {
+          "object": "system:sys-001",
+          "permission": "can_read"
+        }
+      ]
+    },
+    {
+      "subject": "user:writer_user_1",
+      "expected": [
+        {
+          "object": "system:sys-002",
+          "permission": "can_write"
+        }
+      ]
+    },
+    {
+      "subject": "user:zero_user",
+      "expected": []
+    }
+  ]
+}

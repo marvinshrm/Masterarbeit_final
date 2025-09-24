@@ -1,0 +1,145 @@
+model: ''
+model_file: ./model.fga
+tuples:
+  - user: user:tsys_user
+    object: system:sys1
+    relation: system_tSys
+
+  - user: user:fsys_user
+    object: system:sys1
+    relation: system_fSys
+
+  - user: kunde:kunde1
+    object: system:sys1
+    relation: system_kunde
+
+  - object: system:sys1
+    relation: writer
+    user: user:writer_user
+
+  - object: system:sys1
+    relation: reader
+    user: user:reader_user
+
+  - object: kunde:kunde1
+    relation: kunden_auditor
+    user: user:kunde_auditor
+
+  - object: kunde:kunde1
+    relation: kunden_admin
+    user: user:kunden_admin
+
+  - object: eigentuemerorganisation:org1
+    relation: kunde
+    user: kunde:kunde1
+
+  - object: eigentuemerorganisation:org1
+    relation: system
+    user: system:sys1
+
+  - object: eigentuemerorganisation:org1
+    relation: member
+    user: user:eo_member
+
+tests:
+  - name: Can t1 write to sys1
+    check:
+      - user: user:tsys_user
+        object: system:sys1
+        assertions:
+          can_write: true
+  - name: Can t1 read sys1
+    check:
+      - user: user:tsys_user
+        object: system:sys1
+        assertions:
+          can_read: true
+          can_write: true
+  - name: System permission checks for user:alice
+    check:
+      - user: user:fsys_user
+        object: system:sys1
+        assertions:
+          can_read: true
+          can_write: false
+  - name: System permission checks for user:dave
+    check:
+      - user: user:dave
+        object: system:sys1
+        assertions:
+          can_read: false
+          can_write: false
+  - name: tSys:t1 has system_tSys relation
+    check:
+      - user: user:tsys_user
+        object: system:sys1
+        assertions:
+          system_tSys: true
+  - name: tSys:t1 can write to system:sys1
+    check:
+      - user: user:tsys_user
+        object: system:sys1
+        assertions:
+          can_write: true
+  - name: Writer can read & write system
+    check:
+      - user: user:writer_user
+        object: system:sys1
+        assertions:
+          can_write: true
+          can_read: true
+  - name: Reader can read but not write system
+    check:
+      - user: user:reader_user
+        object: system:sys1
+        assertions:
+          can_read: true
+          can_write: false
+  - name: Kunden auditor on system's kunde can read system
+    check:
+      - user: user:kunde_auditor
+        object: system:sys1
+        assertions:
+          can_read: true
+          can_write: false
+  - name: Kunden admin can_read on kunde
+    check:
+      - user: user:kunden_admin
+        object: kunde:kunde1
+        assertions:
+          can_read: true
+  - name: Eigentuemerorganisation is readable by kunden auditor via kunde link
+    check:
+      - user: user:kunde_auditor
+        object: eigentuemerorganisation:org1
+        assertions:
+          can_read: true
+  - name: Random user cannot read or write system
+    check:
+      - user: user:eve
+        object: system:sys1
+        assertions:
+          can_read: false
+          can_write: false
+  - name: Direct relation checks for writer/reader
+    check:
+      - user: user:writer_user
+        object: system:sys1
+        assertions:
+          writer: true
+      - user: user:reader_user
+        object: system:sys1
+        assertions:
+          reader: true
+  - name: Kunde relation checks for auditor/admin
+    check:
+      - user: user:kunde_auditor
+        object: kunde:kunde1
+        assertions:
+          kunden_auditor: true
+          can_read: false
+      - user: user:kunden_admin
+        object: kunde:kunde1
+        assertions:
+          kunden_admin: true
+          can_read: true

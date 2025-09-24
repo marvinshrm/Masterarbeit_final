@@ -1,0 +1,278 @@
+{
+  "target": "all",
+  "verify": true,
+  "setup": {
+    "deleteBefore": true,
+    "relationships": [
+      {
+        "resource": "kunde:kund-001",
+        "relation": "kunden_auditor",
+        "subject": "user:auditor_user_1"
+      },
+      {
+        "resource": "kunde:kund-001",
+        "relation": "kunden_admin",
+        "subject": "user:admin_user_1"
+      },
+      {
+        "resource": "kunde:kund-002",
+        "relation": "kunden_auditor",
+        "subject": "user:auditor_user_2"
+      },
+      {
+        "resource": "system:sys-001",
+        "relation": "system_kunde",
+        "subject": "kunde:kund-001"
+      },
+      {
+        "resource": "system:sys-001",
+        "relation": "writer",
+        "subject": "user:writer_user_1"
+      },
+      {
+        "resource": "system:sys-001",
+        "relation": "reader",
+        "subject": "user:readonly_user_1"
+      },
+      {
+        "resource": "system:sys-001",
+        "relation": "system_tsys",
+        "subject": "user:tSys_user_1"
+      },
+      {
+        "resource": "system:sys-001",
+        "relation": "system_fsys",
+        "subject": "user:fSys_user_1"
+      },
+      {
+        "resource": "system:sys-002",
+        "relation": "system_kunde",
+        "subject": "kunde:kund-002"
+      },
+      {
+        "resource": "system:sys-002",
+        "relation": "reader",
+        "subject": "user:readonly_user_2"
+      },
+      {
+        "resource": "system:sys-002",
+        "relation": "system_tsys",
+        "subject": "user:tSys_user_2"
+      },
+      {
+        "resource": "eigentuemerorganisation:org-001",
+        "relation": "kunde",
+        "subject": "kunde:kund-001"
+      },
+      {
+        "resource": "eigentuemerorganisation:org-001",
+        "relation": "system",
+        "subject": "system:sys-001"
+      },
+      {
+        "resource": "eigentuemerorganisation:org-001",
+        "relation": "member",
+        "subject": "user:org_member_user_1"
+      },
+      {
+        "resource": "eigentuemerorganisation:org-002",
+        "relation": "kunde",
+        "subject": "kunde:kund-002"
+      },
+      {
+        "resource": "eigentuemerorganisation:org-002",
+        "relation": "system",
+        "subject": "system:sys-002"
+      },
+      {
+        "resource": "eigentuemerorganisation:org-002",
+        "relation": "member",
+        "subject": "user:org_member_user_2"
+      }
+    ]
+  },
+  "load": {
+    "mode": "closed",
+    "warmupSec": 15,
+    "ramp": [
+      {
+        "concurrency": 64,
+        "durationSec": 60
+      },
+      {
+        "concurrency": 128,
+        "durationSec": 60
+      },
+      {
+        "concurrency": 256,
+        "durationSec": 60
+      }
+    ],
+    "concurrency": 256,
+    "durationSec": 180
+  },
+  "cases": [
+    {
+      "permission": "can_write",
+      "resource": "system:sys-001",
+      "subject": "user:writer_user_1",
+      "expected": true
+    },
+    {
+      "permission": "can_read",
+      "resource": "system:sys-001",
+      "subject": "user:writer_user_1",
+      "expected": true
+    },
+    {
+      "permission": "can_read",
+      "resource": "system:sys-001",
+      "subject": "user:readonly_user_1",
+      "expected": true
+    },
+    {
+      "permission": "can_write",
+      "resource": "system:sys-001",
+      "subject": "user:readonly_user_1",
+      "expected": false
+    },
+    {
+      "permission": "can_write",
+      "resource": "system:sys-001",
+      "subject": "user:tSys_user_1",
+      "expected": true
+    },
+    {
+      "permission": "can_read",
+      "resource": "system:sys-001",
+      "subject": "user:tSys_user_1",
+      "expected": true
+    },
+    {
+      "permission": "can_read",
+      "resource": "system:sys-001",
+      "subject": "user:fSys_user_1",
+      "expected": true
+    },
+    {
+      "permission": "can_write",
+      "resource": "system:sys-001",
+      "subject": "user:fSys_user_1",
+      "expected": false
+    },
+    {
+      "permission": "can_read",
+      "resource": "system:sys-001",
+      "subject": "user:auditor_user_1",
+      "expected": true
+    },
+    {
+      "permission": "can_read",
+      "resource": "system:sys-001",
+      "subject": "user:admin_user_1",
+      "expected": false
+    },
+    {
+      "permission": "can_read",
+      "resource": "system:sys-001",
+      "subject": "user:org_member_user_1",
+      "expected": false
+    },
+    {
+      "permission": "can_read",
+      "resource": "system:sys-002",
+      "subject": "user:readonly_user_2",
+      "expected": true
+    },
+    {
+      "permission": "can_write",
+      "resource": "system:sys-002",
+      "subject": "user:readonly_user_2",
+      "expected": false
+    },
+    {
+      "permission": "can_write",
+      "resource": "system:sys-002",
+      "subject": "user:tSys_user_2",
+      "expected": true
+    },
+    {
+      "permission": "can_read",
+      "resource": "system:sys-002",
+      "subject": "user:tSys_user_2",
+      "expected": true
+    },
+    {
+      "permission": "can_read",
+      "resource": "system:sys-002",
+      "subject": "user:auditor_user_1",
+      "expected": false
+    },
+    {
+      "permission": "can_read",
+      "resource": "system:sys-002",
+      "subject": "user:auditor_user_2",
+      "expected": true
+    },
+    {
+      "permission": "can_read",
+      "resource": "kunde:kund-001",
+      "subject": "user:admin_user_1",
+      "expected": true
+    },
+    {
+      "permission": "can_read",
+      "resource": "kunde:kund-001",
+      "subject": "user:auditor_user_1",
+      "expected": false
+    },
+    {
+      "permission": "can_read",
+      "resource": "kunde:kund-001",
+      "subject": "user:noperms_user_1",
+      "expected": false
+    },
+    {
+      "permission": "can_read",
+      "resource": "eigentuemerorganisation:org-001",
+      "subject": "user:auditor_user_1",
+      "expected": true
+    },
+    {
+      "permission": "can_read",
+      "resource": "eigentuemerorganisation:org-001",
+      "subject": "user:org_member_user_1",
+      "expected": false
+    },
+    {
+      "permission": "can_read",
+      "resource": "eigentuemerorganisation:org-001",
+      "subject": "user:admin_user_1",
+      "expected": false
+    },
+    {
+      "permission": "can_read",
+      "resource": "eigentuemerorganisation:org-002",
+      "subject": "user:auditor_user_2",
+      "expected": true
+    },
+    {
+      "permission": "can_read",
+      "resource": "eigentuemerorganisation:org-002",
+      "subject": "user:org_member_user_2",
+      "expected": false
+    },
+    {
+      "permission": "can_read",
+      "resource": "system:sys-001",
+      "subject": "user:noperms_user_1",
+      "expected": false
+    },
+    {
+      "permission": "can_write",
+      "resource": "system:sys-001",
+      "subject": "user:noperms_user_1",
+      "expected": false
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+schema: |
+  entity user {}
+
+  entity full_admin {}
+
+  entity kunde {
+    relation kunden_auditor @user
+    relation kunden_admin @user
+    permission can_read = kunden_admin
+  }
+
+  entity system {
+    relation eigentuemerorganisation_fuer_system @eigentuemerorganisation#member
+    relation system_tsys @user
+    relation system_fsys @user
+    relation system_kunde @kunde
+    relation reader @user
+    relation writer @user
+    permission can_write = system_tsys or writer
+    permission can_read  = writer or reader or system_fsys or system_kunde.kunden_auditor or can_write
+  }
+
+  entity eigentuemerorganisation {
+    relation kunde  @kunde
+    relation system @system
+    relation member @user
+    permission can_read = kunde.kunden_auditor
+  }

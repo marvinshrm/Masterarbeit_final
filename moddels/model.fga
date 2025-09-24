@@ -1,0 +1,33 @@
+model
+  schema 1.1
+
+type user
+
+type full_admin
+
+type kunde
+  relations
+    define kunden_auditor: [user]
+    define kunden_admin: [user]
+    define can_read : kunden_admin
+
+
+type system
+  relations
+    define eigentuemerorganisation_fuer_system : [eigentuemerorganisation#member]
+
+    define system_tSys : [user]
+    define system_fSys : [user]
+    define system_kunde: [kunde]
+    define reader: [user]
+    define writer: [user]
+
+    define can_read: writer or reader or system_fSys or kunden_auditor from system_kunde or can_write
+    define can_write: system_tSys or writer
+
+type eigentuemerorganisation
+  relations
+    define kunde : [kunde]
+    define system: [system]
+    define member : [user]
+    define can_read : kunden_auditor from kunde
